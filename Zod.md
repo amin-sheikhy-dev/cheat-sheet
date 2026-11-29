@@ -250,7 +250,7 @@ export const signupSchema = z.object({
 وقتی هر دو فیلد خالی باشن
 
 ```ts
-result.error.issues[0].message =
+result.error.issues[0] =
 // ابجکت اول
 code: 'invalid_format';
 format: 'email';
@@ -259,7 +259,7 @@ origin: 'string';
 path: ['email'];
 pattern: "/^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$/";
 
-result.error.issues[1].message =
+result.error.issues[1] =
 // ابجکت دوم
 code: 'too_small';
 inclusive: true;
