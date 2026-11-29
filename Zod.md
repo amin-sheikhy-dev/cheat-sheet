@@ -272,7 +272,7 @@ path: ['password'];
 توی فیلد رمز عبور بیشتر از 20 کاراکتر وارد شده
 
 ```ts
-result.error.issues[0].message =
+result.error.issues[0] =
 
 code: 'too_big';
 inclusive: true;
