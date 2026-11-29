@@ -7,7 +7,7 @@ type User = {
 };
 ```
 
-> # Utility Type
+# Utility Type
 
 # Partial
 
@@ -84,7 +84,7 @@ type CreateUser = {
 
 ---
 
-> # Union Type
+# Union Type
 
 # Exclude
 
