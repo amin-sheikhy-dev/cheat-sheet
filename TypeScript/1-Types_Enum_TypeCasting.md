@@ -67,6 +67,7 @@ type DataTypes = Record<string, number | string>;
 const data: DataTypes = {
   name: 'amin',
   age: 21,
+
   male: true // error
 };
 
@@ -77,8 +78,9 @@ const nums: Num = {
   4: true,
   9: 'nine',
   0: false,
-  // name: 'amin' --> error
-  // 6: 2 --> error
+
+  name: 'amin' // error
+  6: 2 // error
 };
 
 const numbers = {
