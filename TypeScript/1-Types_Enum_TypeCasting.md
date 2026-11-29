@@ -58,8 +58,8 @@ const information: {
 // undefined یا null این تایپ به معنای هرچی جز
 let varable: {} = 'hassan';
 // الان پایینی ها ارور میده
-// let varable: {} = null
-// let varable: {} = undefined
+let varable: {} = null
+let varable: {} = undefined
 
 // حتما باید یک ابجکت باشه - کلید آن استرینگ است - ولیو های آن یا استرینگ یا نامبر
 type DataTypes = Record<string, number | string>;
@@ -67,7 +67,7 @@ type DataTypes = Record<string, number | string>;
 const data: DataTypes = {
   name: 'amin',
   age: 21,
-  // male: true --> error
+  male: true // error
 };
 
 type Num = Record<number, boolean | string>;
