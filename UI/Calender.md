@@ -1,10 +1,30 @@
-# پیش نیاز ها: Tailwind-css & Next.js or React & date-fns-jalali
-
 ```bash
-npm i date-fns-jalali
+npm i date-fns-jalali # for calender
+
+npm i jalaali-js # for transform date
 ```
 
-#### مهم ترین استیت کامپوننت - استیتی که تاریخ های انتخاب شده توسط کاربر در آن ذخیره میشود
+```ts
+import * as jalaali from 'jalaali-js';
+
+// '2026-12-16' => '1405/09/25'
+export function gregorianToJalali(gregorianDate: string) {
+  const [gy, gm, gd] = gregorianDate.split('-').map(Number);
+  const { jy, jm, jd } = jalaali.toJalaali(gy, gm, gd);
+  return `${jy}/${String(jm).padStart(2, '0')}/${String(jd).padStart(2, '0')}`;
+}
+
+// '1405/09/25' => '2026-12-16'
+export function jalaliToGregorian(jalaliDate: string) {
+  const [jy, jm, jd] = jalaliDate.split('/').map(Number);
+  const { gy, gm, gd } = jalaali.toGregorian(jy, jm, jd);
+  return `${gy}-${String(gm).padStart(2, '0')}-${String(gd).padStart(2, '0')}`;
+}
+```
+
+# تقویم انتخاب تک روز
+
+مهم ترین استیت کامپوننت - استیتی که تاریخ های انتخاب شده توسط کاربر در آن ذخیره میشود
 
 روز های انتخاب شده داخل این استیت ذخیره میشوند - در نهایت هرکاری که با روز های انتخاب شده میخواهید انجام دهید باید اضافه کنید
 
@@ -149,7 +169,7 @@ export default function Page() {
 }
 ```
 
----
+# تقویم انتخاب روز های بازه ای
 
 ```tsx
 'use client';

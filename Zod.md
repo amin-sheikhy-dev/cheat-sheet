@@ -1,3 +1,5 @@
+# Methods
+
 و `.nullable()` یعنی فیلد باید وجود داشته باشد ولی مقدارش می‌تواند `null` باشد
 
 و `.optional()` یعنی فیلد می‌تواند اصلاً وجود نداشته باشد یا `undefined` باشد
@@ -77,7 +79,7 @@ const testSchema = z
   .strict();
 ```
 
-### .discriminatedUnion()
+# .discriminatedUnion()
 
 این قابلیت برای داده‌هایی کاربرد داره که بسته به یک فیلد، ساختار متفاوتی دارن
 
@@ -105,7 +107,7 @@ paymentSchema.safeParse({
 }).success; // false
 ```
 
-### استخراج `Type` و استفاده مجدد از `Schema` ها
+# استخراج `Type` و استفاده مجدد از `Schema` ها
 
 ```ts
 const userSchema = z.object({
@@ -123,7 +125,7 @@ type User = {
 };
 ```
 
-### pick - omit - partial - extend
+# pick - omit - partial - extend
 
 ```ts
 const userSchema = z.object({
@@ -132,6 +134,9 @@ const userSchema = z.object({
   age: z.number(),
   password: z.string().min(8),
 });
+
+// دقیقا همون قبلی
+const newUserSchema = userSchema;
 
 // فقط ایمیل و اسم رو لازم داریم
 const userInfoSchema = userSchema.pick({
@@ -158,7 +163,7 @@ const citySchema = userSchema.extend({
 });
 ```
 
-### فرق `parse` و `safeParse`
+# فرق `parse` و `safeParse`
 
 ```ts
 try {
@@ -178,19 +183,106 @@ const result = userSchema.safeParse(data);
 // یا
 {
   success: false,
-  error: ...
+  error: ZodError,
 }
 
 if (!result.success) {
   console.log(result.error);
-
   return;
 }
 
 console.log(result.data);
 ```
 
-### مثال
+اگر ناموفق باشه ZodError تقریبا همچین چیزی به ما میده
+
+```ts
+ZodError =
+message:(...)
+name:"ZodError"
+issues:[{…}]
+stack:"ZodError"
+_zod:Internals
+constr:ƒ _(def)
+def:[{…}]
+traits:Set(2) {'ZodError', '$ZodError'}
+[[Prototype]]:Object
+addIssue:(...)
+addIssues:(...)
+flatten:(...)
+format:(...)
+isEmpty:(...)
+toString:(...)
+get message:ƒ _getMessage()
+set message:ƒ _setMessage(value)
+[[Prototype]]:Error
+```
+
+که ما بعدش به issues ها برای جزئیات خطا نیاز داریم تا خطا هارو به کاربر نمایش بدیم
+
+تعداد ابجکت های این خطا بستگی به فیلد های اعتبار سنجی داره که رد شده باشند
+
+مثلا فیلد signin اگه دوتاش اشتباه وارد بشه پس دو ابجکت داریم و اگر یکیش اشتباه باشه یدونه داریم
+
+```ts
+result.error.issues = [{…}, {…}]
+```
+
+مثال
+
+```ts
+import { z } from 'zod';
+
+export const signupSchema = z.object({
+  email: z
+    .email({ error: 'یک ایمیل معتبر وارد کنید' })
+    .trim()
+    .transform((value) => value.toLowerCase()),
+
+  password: z
+    .string({ error: 'رمز عبور باید وارد شود' })
+    .trim()
+    .min(8, { error: 'رمز عبور باید حداقل ۸ کاراکتر باشد' })
+    .max(20, { error: 'رمز عبور نباید بیشتر از ۲۰ کاراکتر باشد' }),
+});
+```
+
+وقتی هر دو فیلد خالی باشن
+
+```ts
+result.error.issues[0].message =
+// ابجکت اول
+code: 'invalid_format';
+format: 'email';
+message: 'یک ایمیل معتبر وارد کنید';
+origin: 'string';
+path: ['email'];
+pattern: "/^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$/";
+
+result.error.issues[1].message =
+// ابجکت دوم
+code: 'too_small';
+inclusive: true;
+message: 'رمز عبور باید حداقل ۸ کاراکتر باشد';
+minimum: 8;
+origin: 'string';
+path: ['password'];
+```
+
+توی فیلد رمز عبور بیشتر از 20 کاراکتر وارد شده
+
+```ts
+result.error.issues[0].message =
+
+code: 'too_big';
+inclusive: true;
+maximum: 20;
+message: 'رمز عبور نباید بیشتر از ۲۰ کاراکتر باشد';
+origin: 'string';
+path: ['password'];
+```
+
+# مثال
 
 و `partial()` همه فیلدها را اختیاری می‌کند پس می‌توانی فقط `name` یا فقط `email` را بفرستی
 
