@@ -135,8 +135,9 @@ export class AuthController {
     const { maxAge: _maxAge, ...clearOptions } = this.refreshCookieOptions; // ماژول نیتیو اکسپرس
 
     res.clearCookie(REFRESH_COOKIE, clearOptions); // ماژول نیتیو اکسپرس
-    this.adapterHost.httpAdapter.setCookie(res, REFRESH_COOKIE, refreshToken, this.refreshCookieOptions);
-    this.adapterHost.httpAdapter.setCookie(res, ACCESS_COOKIE, accessToken, this.accessCookieOptions);
+
+    this.adapterHost.httpAdapter.clearCookie(res, REFRESH_COOKIE, { path: '/auth' });
+    this.adapterHost.httpAdapter.clearCookie(res, ACCESS_COOKIE, { path: '/' });
 
     return { message: 'logged out' };
   }
