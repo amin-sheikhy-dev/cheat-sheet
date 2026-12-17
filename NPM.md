@@ -57,7 +57,7 @@ Ctrl + C
 ## کش کردن پکیج ها
 
 ```bash
-npm i -g verdaccio
+pnpm add -g verdaccio
 ```
 
 ```bash
@@ -111,7 +111,7 @@ npm start
 ## نصب Tailwind CSS 3
 
 ```bash
-npm i -D tailwindcss@3 postcss autoprefixer
+pnpm add -D tailwindcss@3 postcss autoprefixer
 ```
 
 ```bash
@@ -158,7 +158,7 @@ export default {
 ## مرتب‌ سازی کلاس‌ های Tailwind
 
 ```bash
-npm i -D prettier prettier-plugin-tailwindcss
+pnpm add -D prettier prettier-plugin-tailwindcss
 ```
 
 ابتدا ساخت یک فایل
@@ -193,215 +193,215 @@ npm i -D prettier prettier-plugin-tailwindcss
 ## React Router
 
 ```bash
-npm i react-router-dom
+pnpm add react-router-dom
 ```
 
 ## Redux Toolkit
 
 ```bash
-npm i @reduxjs/toolkit
+pnpm add @reduxjs/toolkit
 ```
 
 ```bash
-npm i react-redux
+pnpm add react-redux
 ```
 
 ## Zustand
 
 ```bash
-npm i zustand
+pnpm add zustand
 ```
 
 ## React Query
 
 ```bash
-npm i @tanstack/react-query
+pnpm add @tanstack/react-query
 ```
 
 ## React Icons
 
 ```bash
-npm i react-icons
+pnpm add react-icons
 ```
 
 ## Framer Motion
 
 ```bash
-npm i framer-motion
+pnpm add framer-motion
 ```
 
 ## Swiper
 
 ```bash
-npm i swiper
+pnpm add swiper
 ```
 
 ## Supabase
 
 ```bash
-npm i @supabase/supabase-js
+pnpm add @supabase/supabase-js
 ```
 
 ## SQLite
 
 ```bash
-npm i better-sqlite3
+pnpm add better-sqlite3
 ```
 
 ```bash
-npm i sqlite3
+pnpm add sqlite3
 ```
 
 ## Next Themes
 
 ```bash
-npm i next-themes
+pnpm add next-themes
 ```
 
 ## Next Client Cookies
 
 ```bash
-npm i next-client-cookies
+pnpm add next-client-cookies
 ```
 
 ## Next Intl
 
 ```bash
-npm i next-intl
+pnpm add next-intl
 ```
 
 ## Date Library
 
 ```bash
-npm i date-fns-jalali
+pnpm add date-fns-jalali
 ```
 
 ```bash
-npm i date-fns
+pnpm add date-fns
 ```
 
 ```bash
-npm i jalaali-js
+pnpm add jalaali-js
 ```
 
 ## TypeScript (Global)
 
 ```bash
-npm i -g typescript
+pnpm add -g typescript
 ```
 
 ---
 
-sudo systemctl disable mongod نمی‌خوای دفعه بعد که سیستم روشن شد خودش بالا بیاد
-sudo systemctl enable mongod دفعه بعد که سیستم روشن شد خودش بالا بیاد
-sudo systemctl stop mongod خاموش
-sudo systemctl start mongod روشن
+- sudo systemctl disable mongod نمی‌خوای دفعه بعد که سیستم روشن شد خودش بالا بیاد
+- sudo systemctl enable mongod دفعه بعد که سیستم روشن شد خودش بالا بیاد
+- sudo systemctl stop mongod خاموش
+- sudo systemctl start mongod روشن
 
-sudo systemctl enable mysql
-sudo systemctl disable mysql
-sudo systemctl stop mysql
-sudo systemctl start mysql
+- sudo systemctl enable mysql
+- sudo systemctl disable mysql
+- sudo systemctl stop mysql
+- sudo systemctl start mysql
 
-sudo systemctl enable postgresql
-sudo systemctl disable postgresql
-sudo systemctl stop postgresql
-sudo systemctl start postgresql
+- sudo systemctl enable postgresql
+- sudo systemctl disable postgresql
+- sudo systemctl stop postgresql
+- sudo systemctl start postgresql
 
-systemctl is-active mongod mysql postgresql تست همشون که ببینی فعالن یا نه
+- systemctl is-active mongod mysql postgresql تست همشون که ببینی فعالن یا نه
 
-npm i express
-npm start
+- pnpm add express
+- npm start
 
-npm i mysql2
+- pnpm add mysql2
 
-npm i sequelize
+- pnpm add sequelize
 
-npm i mongodb
+- pnpm add mongodb
 
-npm i mongoose
+- pnpm add mongoose
 
-npm i express-session
+- pnpm add express-session
 
-npm i connect-mongodb-session
+- pnpm add connect-mongodb-session
 
-npm i bcryptjs
-npm i bcrypt
-npm i argon2
+- pnpm add bcryptjs
+- pnpm add bcrypt
+- pnpm add argon2
 
-npm i dotenv
+- pnpm add dotenv
 
-npm i zod
+- pnpm add zod
 
-npm i multer
+- pnpm add multer
 
-npm i jsonwebtoken
+- pnpm add jsonwebtoken
 
-npm i nanoid
-
----
-
-npm i class-validator class-transformer
-
-npm i typeorm | npm i typeorm@^0.3.20
-npm i @nestjs/typeorm
-
-npm i pg
-npm i sqlite3
-
-npm i cookie-session @types/cookie-session
+- pnpm add nanoid
 
 ---
 
-npm i @nestjs/jwt @nestjs/passport passport passport-jwt bcrypt
-npm i -D @types/passport-jwt @types/bcrypt
+- pnpm add class-validator class-transformer
 
-npm i cookie-parser
-npm i -D @types/cookie-parser
+- pnpm add typeorm | pnpm add typeorm@^0.3.20
+- pnpm add @nestjs/typeorm
 
----
+- pnpm add pg
+- pnpm add sqlite3
 
-npm i @nestjs/config
-
-npm i @nestjs-modules/mailer nodemailer
-npm i -D @types/nodemailer
-
-npm i ejs
-npm i -D @types/ejs
-
-npm i @nestjs/swagger
-
-npm i @nestjs/throttler
-
-npm i multer
-npm i -D @types/multer
-
-npm i @nestjs/serve-static
-
-npm i @nestjs/schedule
-
-npm i @imagekit/nodejs
-
-npm i @nestjs/mongoose mongoose
-
-npm i @nestjs/platform-fastify
-
-npm i -D prisma
-npm i @prisma/client @prisma/adapter-pg pg
-npx prisma init
-
-npm i -D prisma@7
-npm i @prisma/client@7 @prisma/adapter-pg@7 pg
-npx prisma init --datasource-provider postgresql
-
-npm i @nestjs/drizzle drizzle-orm pg
-npm i -D drizzle-kit @types/pg
-
-npm i fastify-multer
-npm i @nest-lab/fastify-multer
+- pnpm add cookie-session @types/cookie-session
 
 ---
 
-npm i tailwindcss @tailwindcss/vite
+- pnpm add @nestjs/jwt @nestjs/passport passport passport-jwt bcrypt
+- pnpm add -D @types/passport-jwt @types/bcrypt
+
+- pnpm add cookie-parser
+- pnpm add -D @types/cookie-parser
+
+---
+
+- pnpm add @nestjs/config
+
+- pnpm add @nestjs-modules/mailer nodemailer
+- pnpm add -D @types/nodemailer
+
+- pnpm add ejs
+- pnpm add -D @types/ejs
+
+- pnpm add @nestjs/swagger
+
+- pnpm add @nestjs/throttler
+
+- pnpm add multer
+- pnpm add -D @types/multer
+
+- pnpm add @nestjs/serve-static
+
+- pnpm add @nestjs/schedule
+
+- pnpm add @imagekit/nodejs
+
+- pnpm add @nestjs/mongoose mongoose
+
+- pnpm add @nestjs/platform-fastify
+
+- pnpm add -D prisma
+- pnpm add @prisma/client @prisma/adapter-pg pg
+- npx prisma init
+
+- pnpm add -D prisma@7
+- pnpm add @prisma/client@7 @prisma/adapter-pg@7 pg
+- npx prisma init --datasource-provider postgresql
+
+- pnpm add @nestjs/drizzle drizzle-orm pg
+- pnpm add -D drizzle-kit @types/pg
+
+- pnpm add fastify-multer
+- pnpm add @nest-lab/fastify-multer
+
+---
+
+- pnpm add tailwindcss @tailwindcss/vite
 
 ```ts
 // vite.config.ts
@@ -421,7 +421,7 @@ export default defineConfig({
 /* import => main.tsx */
 ```
 
-npm i -D tailwindcss @tailwindcss/postcss postcss
+- pnpm add -D tailwindcss @tailwindcss/postcss postcss
 
 ```
 postcss.config.mjs

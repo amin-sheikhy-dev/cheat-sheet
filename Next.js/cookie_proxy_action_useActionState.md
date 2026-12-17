@@ -204,15 +204,35 @@ import { cookies } from 'next/headers';
 
 export default async function UserProfilePage() {
   // cookies
-  const cookieStore = await cookies();
-  const userJson = cookieStore.get('user');
+  const store = await cookies();
+  const userJson = store.get('user');
   const user = userJson ? JSON.parse(userJson.value) : null;
 
   // یا
 
-  const cookieStore = await cookies();
-  const authToken: string | undefined = cookieStore.get('auth')?.value;
+  const store = await cookies();
+  const authToken: string | undefined = store.get('auth')?.value;
 }
+```
+
+```ts
+import { cookies } from 'next/headers';
+
+async function getCookie(name: string): Promise<{ name: string; value: string } | undefined> {
+  const store = await cookies();
+  return store.get(name);
+}
+
+//
+
+const token = await getCookie('access_token');
+if (token) return;
+```
+
+```ts
+export const instant = false;
+
+('use-cache');
 ```
 
 ---

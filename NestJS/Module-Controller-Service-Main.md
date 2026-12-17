@@ -34,13 +34,13 @@ await bootstrap();
 
 استفاده از فستیفای
 
-- `npm i @nestjs/platform-fastify`
-- `npm rm @nestjs/platform-express`
+- `pnpm add @nestjs/platform-fastify`
+- `pnpm rm @nestjs/platform-express`
 
 ```ts
 import { NestFactory } from '@nestjs/core';
 import { FastifyAdapter, NestFastifyApplication } from '@nestjs/platform-fastify';
-import { AppModule } from './app.module';
+import { AppModule } from './app.module.js';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestFastifyApplication>(AppModule, new FastifyAdapter());
@@ -48,6 +48,24 @@ async function bootstrap() {
 }
 
 bootstrap();
+```
+
+استفاده از نود خام
+
+- `pnpm add @nestjs/platform-node`
+- `pnpm rm @nestjs/platform-express`
+
+```ts
+import { NestFactory } from '@nestjs/core';
+import { NestNodeApplication, NodeAdapter } from '@nestjs/platform-node';
+import { AppModule } from './app.module.js';
+
+async function bootstrap() {
+  const app = await NestFactory.create<NestNodeApplication>(AppModule, new NodeAdapter());
+  app.enableShutdownHooks();
+  await app.listen(8080);
+}
+await bootstrap();
 ```
 
 # module
