@@ -425,15 +425,215 @@ export const reservationsRelations = relations(reservations, ({ one }) => ({
 }));
 ```
 
+- گرفتن User همراه با Reservation هایش
+
 ```ts
-const result = await db.query.users.findMany({
+const user = await db.query.users.findFirst({
+  where: {
+    email: 'ali@gmail.com',
+  },
   with: {
     reservations: true,
   },
 });
 ```
 
-مثال های دریافت
+```json
+{
+  "id": "...",
+  "name": "Ali",
+  "email": "ali@gmail.com",
+  "createdAt": "2026-12-17T10:00:00.000Z",
+  "updatedAt": "2026-12-17T10:00:00.000Z",
+
+  "reservations": [
+    {
+      "id": "...",
+      "checkIn": "2026-10-10",
+      "checkOut": "2026-10-15",
+      "guests": 2,
+      "userId": "...",
+      "roomId": "..."
+    },
+
+    {
+      // ...
+    }
+  ]
+}
+```
+
+- گرفتن `User` همراه با اتاق‌ هایی که رزرو کرده
+
+اینجا به‌صورت مستقیم رابطه `User` و `Room` نداریم باید از طریق `Reservation` به `Room` برسیم
+
+```ts
+const user = await db.query.users.findFirst({
+  where: {
+    email: 'ali@gmail.com',
+  },
+  with: {
+    reservations: {
+      with: {
+        room: true,
+      },
+    },
+  },
+});
+```
+
+```json
+{
+  "id": "...",
+  "name": "Ali",
+  "email": "ali@gmail.com",
+  "reservations": [
+    {
+      "id": "...",
+      "checkIn": "2026-10-10",
+      "checkOut": "2026-10-15",
+      "guests": 2,
+      "roomId": "...",
+      "userId": "...",
+
+      "room": {
+        "id": "...",
+        "pricePerNight": 150,
+        "description": "Luxury room",
+        "amenities": ["WiFi", "TV"]
+      }
+    },
+
+    {
+      // ...
+    }
+  ]
+}
+```
+
+- گرفتن `Room` ها همراه با روزهای رزرو شده
+
+ولی میخام فقط بازه های رزرو رو داشته باشم نه تمام اطلاعات رزور
+
+> بستگی داره که توی دریافت از `columns` استفاده کنیم که برای ستون های مشخصه یا از `with` استفاده کنیم که برای کل ستونه
+
+```ts
+const rooms = await db.query.rooms.findMany({
+  with: {
+    reservations: {
+      columns: {
+        checkIn: true,
+        checkOut: true,
+      },
+    },
+  },
+});
+```
+
+```json
+[
+  {
+    "id": "...",
+    "pricePerNight": 150,
+    "description": "Luxury room",
+    "amenities": ["WiFi", "TV"],
+
+    "reservations": [
+      {
+        "checkIn": "2026-10-10",
+        "checkOut": "2026-10-15"
+      },
+      {
+        "checkIn": "2026-11-01",
+        "checkOut": "2026-11-05"
+      }
+    ]
+  },
+
+  {
+    // ...
+  }
+]
+```
+
+- گرفتن `Reservation` ها همراه با `User` و `Room`
+
+```ts
+const reservations = await db.query.reservations.findMany({
+  with: {
+    user: true,
+    room: true,
+  },
+});
+```
+
+```json
+[
+  {
+    "id": "...",
+    "checkIn": "2026-10-10",
+    "checkOut": "2026-10-15",
+    "guests": 2,
+    "userId": "...",
+    "roomId": "...",
+
+    "user": {
+      "id": "...",
+      "name": "Ali",
+      "email": "ali@gmail.com",
+      "age": 27
+    },
+
+    "room": {
+      "id": "...",
+      "pricePerNight": 150,
+      "description": "Luxury room",
+      "amenities": ["WiFi", "TV"]
+    }
+  },
+
+  {
+    // ...
+  }
+]
+```
+
+```
+
+```
+
+```json
+[
+  {
+    "id": "...",
+    "pricePerNight": 150,
+    "description": "Luxury room",
+    "amenities": ["WiFi", "TV"],
+    "reservations": [
+      {
+        "checkIn": "2026-10-10",
+        "checkOut": "2026-10-15"
+      },
+      {
+        "checkIn": "2026-11-01",
+        "checkOut": "2026-11-05"
+      }
+    ]
+  },
+  {
+    "id": "...",
+    "pricePerNight": 200,
+    "description": "Deluxe room",
+    "amenities": ["WiFi", "TV", "Pool"],
+    "reservations": [
+      {
+        "checkIn": "2026-12-20",
+        "checkOut": "2026-12-25"
+      }
+    ]
+  }
+]
+```
 
 # INNER JOIN
 
