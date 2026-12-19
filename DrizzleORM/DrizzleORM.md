@@ -391,7 +391,6 @@ export const reservations = pgTable(
 
 ```ts
 export type User = typeof users.$inferSelect; // نماینده ساختار رکوردی است که از دیتابیس دریافت می‌کنی
-
 export type NewUser = typeof users.$inferInsert; // نماینده ساختار داده‌ای است که برای ایجاد رکورد جدید می‌فرستی
 
 export type Room = typeof rooms.$inferSelect;
@@ -404,26 +403,36 @@ export type NewReservation = typeof reservations.$inferInsert;
 # Relations
 
 ```ts
-export const usersRelations = relations(users, ({ many }) => ({
-  reservations: many(reservations),
-}));
+// relation.ts
+import { defineRelations } from 'drizzle-orm';
+import { users } from './schema/users.schema.js';
+import { rooms } from './schema/rooms.schema.js';
+import { reservations } from './schema/reservations.schema.js';
 
-export const roomsRelations = relations(rooms, ({ many }) => ({
-  reservations: many(reservations),
-}));
+export const relations = defineRelations({ users, rooms, reservations }, (r) => ({
+  users: {
+    reservations: r.many.reservations(),
+  },
 
-export const reservationsRelations = relations(reservations, ({ one }) => ({
-  user: one(users, {
-    fields: [reservations.userId],
-    references: [users.id],
-  }),
+  rooms: {
+    reservations: r.many.reservations(),
+  },
 
-  room: one(rooms, {
-    fields: [reservations.roomId],
-    references: [rooms.id],
-  }),
+  reservations: {
+    user: r.one.users({
+      from: r.reservations.userId,
+      to: r.users.id,
+    }),
+
+    room: r.one.rooms({
+      from: r.reservations.roomId,
+      to: r.rooms.id,
+    }),
+  },
 }));
 ```
+
+# Relations Query API
 
 - گرفتن User همراه با Reservation هایش
 
@@ -432,6 +441,9 @@ const user = await db.query.users.findFirst({
   where: {
     email: 'ali@gmail.com',
   },
+
+  columns: { password: false },
+
   with: {
     reservations: true,
   },
@@ -472,6 +484,9 @@ const user = await db.query.users.findFirst({
   where: {
     email: 'ali@gmail.com',
   },
+
+  columns: { password: false },
+
   with: {
     reservations: {
       with: {
@@ -598,10 +613,6 @@ const reservations = await db.query.reservations.findMany({
 ]
 ```
 
-```
-
-```
-
 ```json
 [
   {
@@ -633,6 +644,33 @@ const reservations = await db.query.reservations.findMany({
     ]
   }
 ]
+```
+
+---
+
+### Relations Query API - where
+
+```ts
+const users = await db.query.users.findMany({
+  where: {
+    id: {
+      gte: 10,
+      lte: 100,
+    },
+  },
+});
+```
+
+```ts
+const users = await db.query.users.findMany({
+  where: {
+    AND: [{ isActive: true }, { role: 'admin' }, { id: { gt: 10 } }],
+  },
+});
+```
+
+```ts
+
 ```
 
 # INNER JOIN

@@ -61,13 +61,22 @@ export class AuthService {
 # Drizzle ORM
 
 ```ts
-import { DrizzleModule } from '@nestjs/drizzle';
 import { drizzle } from 'drizzle-orm/node-postgres';
+import { relations } from './database/relations.js';
 
 @Module({
   imports: [
-    ConfigModule.forRoot({
-      isGlobal: true,
+    ConfigModule.forRoot({ isGlobal: true }),
+
+    ScheduleModule.forRoot(),
+
+    ThrottlerModule.forRootAsync({
+      inject: [ConfigService],
+
+      useFactory: (config: ConfigService) => ({
+        throttlers: [{ ttl: 60_000, limit: 15 }],
+        skipIf: () => config.get('NODE_ENV') === 'development',
+      }),
     }),
 
     DrizzleModule.forRootAsync({
@@ -76,6 +85,7 @@ import { drizzle } from 'drizzle-orm/node-postgres';
 
       useFactory: (configService: ConfigService) => ({
         drizzle,
+        relations,
 
         connection: {
           host: configService.getOrThrow('HOST_DB'),
@@ -86,10 +96,9 @@ import { drizzle } from 'drizzle-orm/node-postgres';
         },
       }),
     }),
-
-    UsersModule,
-    ProductsModule,
   ],
+
+  providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
 })
 export class AppModule {}
 ```
@@ -100,12 +109,12 @@ export class AppModule {}
 
 ```ts
 import { InjectDrizzle } from '@nestjs/drizzle';
-import { eq } from 'drizzle-orm';
 import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
+import type { relations } from '../database/relations.js';
 
 @Injectable()
 export class UsersService {
-  constructor(@InjectDrizzle() private readonly db: NodePgDatabase) {}
+  constructor(@InjectDrizzle() private readonly db: NodePgDatabase<typeof relations>) {}
 
   findAll() {
     return this.db.select().from(users);
@@ -113,13 +122,11 @@ export class UsersService {
 
   async findOne(id) {
     const [user] = await this.db.select().from(users).where(eq(users.id, id));
-
     return user;
   }
 
   async create(user) {
     const [createdUser] = await this.db.insert(users).values(user).returning();
-
     return createdUser;
   }
 }

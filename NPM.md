@@ -309,23 +309,26 @@ pnpm add -g typescript
 
 - systemctl is-active mongod mysql postgresql تست همشون که ببینی فعالن یا نه
 
+---
+
 - pnpm add express
-- npm start
+- pnpm start
+- pnpm add express-session
+
+---
 
 - pnpm add mysql2
 
 - pnpm add sequelize
 
 - pnpm add mongodb
-
 - pnpm add mongoose
-
-- pnpm add express-session
-
 - pnpm add connect-mongodb-session
 
+---
+
 - pnpm add bcryptjs
-- pnpm add bcrypt
+- pnpm add bcrypt @types/bcrypt
 - pnpm add argon2
 
 - pnpm add dotenv
@@ -335,8 +338,6 @@ pnpm add -g typescript
 - pnpm add multer
 
 - pnpm add jsonwebtoken
-
-- pnpm add nanoid
 
 ---
 
@@ -352,49 +353,63 @@ pnpm add -g typescript
 
 ---
 
-- pnpm add @nestjs/jwt @nestjs/passport passport passport-jwt bcrypt
-- pnpm add -D @types/passport-jwt @types/bcrypt
-
-- pnpm add cookie-parser
-- pnpm add -D @types/cookie-parser
+- pnpm add @nestjs/jwt @nestjs/passport passport passport-jwt argon2
+- pnpm add -D @types/passport-jwt
 
 ---
-
-- pnpm add @nestjs/config
-
-- pnpm add @nestjs-modules/mailer nodemailer
-- pnpm add -D @types/nodemailer
 
 - pnpm add ejs
 - pnpm add -D @types/ejs
 
-- pnpm add @nestjs/swagger
+---
 
-- pnpm add @nestjs/throttler
+---
 
 - pnpm add multer
 - pnpm add -D @types/multer
 
+---
+
 - pnpm add @nestjs/serve-static
-
+- pnpm add @nestjs/swagger
+- pnpm add @nestjs/throttler
 - pnpm add @nestjs/schedule
+- pnpm add @nestjs/config
+- pnpm add @nestjs-modules/mailer nodemailer
+- pnpm add -D @types/nodemailer
 
-- pnpm add @imagekit/nodejs
+---
 
 - pnpm add @nestjs/mongoose mongoose
 
-- pnpm add @nestjs/platform-fastify
+---
+
+- pnpm add @imagekit/nodejs
+
+---
+
+- pnpm add @nestjs/platform-express cookie-parser @types/cookie-parser
+- pnpm add @nestjs/platform-fastify @fastify/cookie
+- pnpm add @nestjs/platform-node
+
+---
 
 - pnpm add -D prisma
 - pnpm add @prisma/client @prisma/adapter-pg pg
 - npx prisma init
 
+---
+
 - pnpm add -D prisma@7
 - pnpm add @prisma/client@7 @prisma/adapter-pg@7 pg
 - npx prisma init --datasource-provider postgresql
 
+---
+
 - pnpm add @nestjs/drizzle drizzle-orm pg
 - pnpm add -D drizzle-kit @types/pg
+
+---
 
 - pnpm add fastify-multer
 - pnpm add @nest-lab/fastify-multer
